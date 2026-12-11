@@ -324,7 +324,7 @@ namespace MCPForUnity.Editor.Tools.ProjectAuditor
             var byCategory = new List<object>();
             foreach (var g in issues.GroupBy(i => i.Category))
             {
-                if (g.Key == IssueCategory.Metadata || g.Key == IssueCategory.FirstCustomCategory)
+                if (!ProjectAuditorHelpers.IsIssueCategory(g.Key))
                     continue;
                 int count = g.Count();
                 if (count == 0)

@@ -33,6 +33,17 @@ namespace MCPForUnity.Editor.Tools.ProjectAuditor
             return Enum.TryParse(input.Trim(), true, out category);
         }
 
+        // Report summary rows are not issues. Unity 6.7 renamed Metadata to OptimizationSummary
+        // and removed the FirstCustomCategory sentinel.
+        internal static bool IsIssueCategory(IssueCategory category)
+        {
+#if UNITY_6000_7_OR_NEWER
+            return category != IssueCategory.OptimizationSummary;
+#else
+            return category != IssueCategory.Metadata && category != IssueCategory.FirstCustomCategory;
+#endif
+        }
+
         internal static bool TryParseSeverity(string input, out Severity severity)
         {
             return Enum.TryParse(input.Trim(), true, out severity);
