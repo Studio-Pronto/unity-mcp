@@ -34,6 +34,9 @@
 # (ExCSS.Unity redefines System.Tuple; cscompmgd.dll redefines Microsoft.CSharp.CompilerError)
 # that Unity deliberately does not reference. Regenerate them when defaultVersion changes:
 # open TestProjects/UnityMCPTests in that Editor, then re-derive from the generated csprojs.
+# Editor.txt also names three modules added by hand so 6000.6 and 6000.7 compile:
+# UnityEditor.ProjectAuditorModule (6000.6+), UnityEngine.ScriptingModule and
+# UnityEngine.ManagedKernelModule (6000.7+). An editor without them only logs a warning.
 set -uo pipefail
 
 die() { echo "::error::$*" >&2; exit 2; }
@@ -52,9 +55,13 @@ OUT=${OUT:-/tmp/mcp-compile-check}
 mkdir -p "$OUT" && OUT=$(winpath "$OUT")
 LIBCACHE="$UNITY_DATA/Resources/PackageManager/ProjectTemplates/libcache"
 CSC="$UNITY_DATA/DotNetSdkRoslyn/csc.dll"
-[ -f "$CSC" ] || die "Roslyn compiler not found: $CSC"
-
 DOTNET="$UNITY_DATA/NetCoreRuntime/dotnet"
+if [ ! -f "$CSC" ]; then
+  # Newer editors ship Roslyn inside their bundled .NET SDK; run it on that SDK's own host.
+  CSC=$(printf '%s\n' "$UNITY_DATA"/DotNetSdk/sdk/*/Roslyn/bincore/csc.dll | sort -V | tail -1)
+  DOTNET="$UNITY_DATA/DotNetSdk/dotnet"
+fi
+[ -f "$CSC" ] || die "Roslyn compiler not found in $UNITY_DATA (DotNetSdkRoslyn/ or DotNetSdk/sdk/*/Roslyn/bincore/)"
 [ -x "$DOTNET" ] || DOTNET="$(command -v dotnet)" || die "no dotnet runtime available"
 
 UNITY_VERSION=${UNITY_VERSION:-}
@@ -68,7 +75,7 @@ echo "Unity data    : $UNITY_DATA"
 # compiles the wrong #if branches and invents errors that do not exist.
 UNITY_RELEASES="5.3 5.4 5.5 5.6 2017.1 2017.2 2017.3 2017.4 2018.1 2018.2 2018.3 2018.4 \
 2019.1 2019.2 2019.3 2019.4 2020.1 2020.2 2020.3 2021.1 2021.2 2021.3 2022.1 2022.2 2022.3 \
-6000.0 6000.1 6000.2 6000.3 6000.4 6000.5 6000.6"
+6000.0 6000.1 6000.2 6000.3 6000.4 6000.5 6000.6 6000.7"
 
 ver_major=$(echo "$UNITY_VERSION" | cut -d. -f1)
 ver_minor=$(echo "$UNITY_VERSION" | cut -d. -f2)
