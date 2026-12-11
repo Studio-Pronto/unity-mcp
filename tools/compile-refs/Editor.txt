@@ -5,6 +5,7 @@ DATA/Managed/UnityEngine/UnityEditor.DiagnosticsModule.dll
 DATA/Managed/UnityEngine/UnityEditor.dll
 DATA/Managed/UnityEngine/UnityEditor.GraphViewModule.dll
 DATA/Managed/UnityEngine/UnityEditor.PackageManagerUIModule.dll
+DATA/Managed/UnityEngine/UnityEditor.ProjectAuditorModule.dll
 DATA/Managed/UnityEngine/UnityEditor.QuickSearchModule.dll
 DATA/Managed/UnityEngine/UnityEditor.SceneTemplateModule.dll
 DATA/Managed/UnityEngine/UnityEditor.TextCoreFontEngineModule.dll
@@ -39,6 +40,7 @@ DATA/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll
 DATA/Managed/UnityEngine/UnityEngine.InputModule.dll
 DATA/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll
 DATA/Managed/UnityEngine/UnityEngine.LocalizationModule.dll
+DATA/Managed/UnityEngine/UnityEngine.ManagedKernelModule.dll
 DATA/Managed/UnityEngine/UnityEngine.NVIDIAModule.dll
 DATA/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll
 DATA/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll
@@ -47,6 +49,7 @@ DATA/Managed/UnityEngine/UnityEngine.PhysicsModule.dll
 DATA/Managed/UnityEngine/UnityEngine.ProfilerModule.dll
 DATA/Managed/UnityEngine/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll
 DATA/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll
+DATA/Managed/UnityEngine/UnityEngine.ScriptingModule.dll
 DATA/Managed/UnityEngine/UnityEngine.SharedInternalsModule.dll
 DATA/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll
 DATA/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll

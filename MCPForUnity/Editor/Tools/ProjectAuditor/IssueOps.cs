@@ -142,7 +142,7 @@ namespace MCPForUnity.Editor.Tools.ProjectAuditor
         {
             var categories = Enum.GetValues(typeof(IssueCategory))
                 .Cast<IssueCategory>()
-                .Where(c => c != IssueCategory.Metadata && c != IssueCategory.FirstCustomCategory)
+                .Where(ProjectAuditorHelpers.IsIssueCategory)
                 .Select(c => c.ToString())
                 .ToList();
 
@@ -153,9 +153,10 @@ namespace MCPForUnity.Editor.Tools.ProjectAuditor
 
         internal static object ListAreas()
         {
+            // Single area flags only: drops None and combined masks such as All (gone in 6.7).
             var areas = Enum.GetValues(typeof(Areas))
                 .Cast<Areas>()
-                .Where(a => a != Areas.None && a != Areas.All)
+                .Where(a => a != Areas.None && ((int)a & ((int)a - 1)) == 0)
                 .Select(a => a.ToString())
                 .ToList();
 
